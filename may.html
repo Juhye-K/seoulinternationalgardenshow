@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서울국제정원박람회 2025년 5월 인포그래픽 리포트</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/subsets/Paperlogy-dynamic-subset.css" type="text/css"/>
+    <style>
+        body {
+            font-family: "Paperlogy", -apple-system, BlinkMacMacSystemFont, "Segoe UI",Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: #fbfaf5; /* Earthy Green Background */
+            color: #3d403a; /* Earthy Green Text */
+            line-height: 1.6;
+        }
+        .header-section {
+            background-color: #2E7D32; /* Earthy Green Primary */
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2E7D32; /* Earthy Green Primary */
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 80px;
+            height: 4px;
+            background-color: #4CAF50; /* Slightly lighter green for accent */
+            border-radius: 2px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        .kpi-item {
+            text-align: center;
+			font-size: 0.9rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            background-color: #EDF7ED; /* Light green accent */
+            border: 1px solid #C8E6C9;
+        }
+        .kpi-item strong {
+            display: block;
+            font-size: 2.2rem;
+            color: #2E7D32; /* Earthy Green Primary */
+            margin-bottom: 0.5rem;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px; /* Fixed height for charts */
+            width: 100%;
+            margin: 2rem auto;
+            max-width: 700px;
+        }
+        /* 국적 차트들을 위한 작은 컨테이너 스타일 */
+        .small-chart-container {
+            position: relative;
+            height: 250px; /* 더 작은 높이 */
+            width: 100%;
+            max-width: 250px; /* 더 작은 최대 너비 */
+            margin: 0.5rem auto; /* 마진 조정 */
+        }
+        .list-style-dot {
+            list-style-type: disc;
+            margin-left: 1.25rem;
+        }
+        .footer {
+            background-color: #3d403a; /* Dark text color for footer */
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-section">
+        <h1 class="text-5xl font-extrabold mb-4">서울국제정원박람회</h1>
+        <p class="text-xl font-light">2025년 5월 월간 결과 보고서</p>
+    </header>
+
+    <div class="container">
+        <section class="overview-section my-10">
+            <h2 class="section-title">📊 전체 요약</h2>
+            <div class="card">
+                <p class="text-lg mb-4">2025년 5월, 서울국제정원박람회가 개최되고 115만명의 방문객이 방문하였습니다. 박람회 내부 매출은 8억 8천만원을 기록하였으며, 박람회가 개최되고 있는 보라매 공원 인근 상권에서는 종합 4100억원의 매출을 기록하였습니다. 이는 박람회가 개최되기 전의 24년 5월 매출보다 약 1.3배 증가한 매출액임을 알 수 있습니다.</p>
+                <div class="kpi-grid">
+                    <div class="kpi-item">
+                        <strong>115만명</strong>
+                        <span>누적 방문객 수 <br>(실제 박람회 방문객)</span>
+                    </div>
+                    <div class="kpi-item">
+                        <strong>8억 8천만원</strong>
+                        <span>누적 매출액 (박람회 내부)</span>
+                    </div>
+					<div class="kpi-item">
+                        <strong>115만명</strong>
+                        <span>실제 방문객 </span>
+                    </div>
+					<div class="kpi-item">
+                        <strong>8억8천만원</strong>
+                        <span>박람회 내부 매출액</span>
+                    </div> 
+					<div class="kpi-item">
+                        <strong>4107억원</strong>
+                        <span>*박람회 인근 상권 매출액</span>
+                    </div>
+					<div class="kpi-item">
+                        <strong>29% 증가</strong>
+                        <span>인근 상권 매출액 증감율</span><br>
+						<span style="font-size: 0.7em;">(작년도 동일 기간과 비교)</span>
+                    </div>
+                    <!--<div class="kpi-item">
+                    <!--    <strong>150,000명</strong>
+                    <!--    <span>이번 달 방문객 (+50% 증가)</span>
+                    <!--</div>
+                    <div class="kpi-item">
+                        <strong>200,000원</strong>
+                        <span>이번 달 매출액 (-20% 감소)</span>
+                    </div> -->
+                </div> 
+				<span>*박람회 인근 상권 : 보라매 공원 주변 상권 중 도보 20분내 상권 영역 </span>
+            </div>
+        </section>
+
+        <section class="visitors-by-day-section my-10">
+            <h2 class="section-title">🗓️ 요일 및 연령별 방문객 분석</h2>
+            <div class="card">
+                <p class="text-lg mb-6">주말(토·일)은 박람회 방문의 핵심 시간대로, 전체 방문객이 크게 증가했습니다. 특히 20대와 30대 방문객이 주말에 가장 높은 수준을 기록했으며, 60대 이상 연령층도 주말에 꾸준한 상승세를 보였습니다. 40~50대는 주중/주말 구분없이 꾸준히 방문하는 것을 알 수 있습니다.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-center">요일별 성별 방문객 추이</h3>
+                        <div class="chart-container"><canvas id="dailyGenderVisitorsChart"></canvas></div>
+                        <p class="text-sm text-center text-gray-600 mt-2">주말 남녀 방문객 수가 주중보다 높게 나타남</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-center">요일별 연령대별 방문객 변화</h3>
+                        <div class="chart-container"><canvas id="dailyAgeVisitorsChart"></canvas></div>
+                        <p class="text-sm text-center text-gray-600 mt-2">20대가 주말에 가장 높은 방문율을 보임</p>
+                    </div>
+                </div>
+                <div class="mt-8 p-4 bg-gray-50 rounded-lg border border-gray-100">
+                    <h4 class="font-bold text-lg mb-2 text-green-700">주중/주말 방문객 특징 요약</h4>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li><strong>주중 평균:</strong> 남성 약 3만 7천명, 여성 약 4만 2천명</li>
+                        <li><strong>주말 평균:</strong> 남성 약 5만 4천명, 여성 약 6만 5천명으로 상승</li>
+                        <li><strong>연령대 집중:</strong> 30,50대,60대가 방문객 절반 이상을 차지하며 주말에 30대가 더욱 집중</li>
+                        <li><strong>전 연령대 증가:</strong> 10세 미만부터 70대 이상까지 모든 연령층이 주말에 방문객 증가</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="nationality-section my-10">
+            <h2 class="section-title">✈️ 국적별 방문객 현황</h2>
+            <div class="card">
+                <p class="text-lg mb-6">박람회는 다양한 국적의 방문객을 유치하고 있으며, 특히 중국, 일본, 베트남, 태국,미국 등 아시아 및 서구권 국가에서 많은 방문객이 찾고 있습니다.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 justify-items-center">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2 text-center">주중 장기 외국인</h3>
+                        <p class="text-sm font-bold mb-2 text-center">총 1,124명 방문</p>
+                        <div class="small-chart-container"><canvas id="weekdayLongtermForeignVisitorsChart"></canvas></div>
+						<p class="text-sm font-bold mb-2 text-center">작년 대비 1.3배 증가</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2 text-center">주말 장기 외국인</h3>
+                        <p class="text-sm font-bold mb-2 text-center">총 2,409명 방문</p>
+                        <div class="small-chart-container"><canvas id="weekendLongtermForeignVisitorsChart"></canvas></div>
+						<p class="text-sm font-bold mb-2 text-center">작년 대비 1.9배 증가</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2 text-center">주중 단기 외국인</h3>
+                        <p class="text-sm font-bold mb-2 text-center">총 612명 방문</p>
+                        <div class="small-chart-container"><canvas id="weekdayShorttermForeignVisitorsChart"></canvas></div>
+						<p class="text-sm font-bold mb-2 text-center">작년 대비 1.4배 증가</p>
+					</div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-2 text-center">주말 단기 외국인</h3>
+                        <p class="text-sm font-bold mb-2 text-center">총 722명 방문</p>
+                        <div class="small-chart-container"><canvas id="weekendShorttermForeignVisitorsChart"></canvas></div>
+						<p class="text-sm font-bold mb-2 text-center">작년 대비 1.6배 증가</p>
+					</div>
+                </div>
+                <!--<div class="col-span-1 md:col-span-2 mt-8">
+                    <h3 class="text-xl font-semibold mb-4 text-center">전체 외국인 방문객 비율</h3>
+                    <div class="chart-container"><canvas id="nationalityDonutChart"></canvas></div>
+                    <p class="text-sm text-center text-gray-600 mt-2">주요 국적 방문객의 비율을 보여줍니다.</p>
+                </div>-->
+            </div>
+        </section>
+
+
+        <br>
+		<br>
+		<br>
+		<br>
+		<br>
+		
+        <section class="time-visitors-section my-10">
+            <h2 class="section-title">⏰ 시간대별 방문객 흐름</h2>
+            <div class="card">
+                <p class="text-lg mb-6">
+                박람회는 주중과 주말 모두 오후 시간대에 방문객이 집중되는 경향을 보이며,
+                특히 주말 오후는 가장 활발한 방문 시간대입니다. 
+                </p>
+                <div>
+                <h3 class="text-xl font-semibold mb-4 text-center">시간대별 방문객 비교</h3>
+                <div class="chart-container" style="width: 900px; margin: 0 auto;"><canvas id="timeVisitorsChart"></canvas></div>
+                <p class="text-sm text-center text-gray-600 mt-2">주말 오후 2-4시에 방문객이 가장 집중</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="sales-industry-section my-10">
+            <h2 class="section-title">💰 업종별 매출 분석</h2>
+            <div class="card">
+                <p class="text-lg mb-6">5월 박람회 기간 동안 한식,기타요식 업종이 전체 매출의 상당 부분을 차지하며 방문객의 음식 관련 소비가 활발했음을 보여줍니다.</p>
+                <div class="chart-container"><canvas id="industrySalesChart"></canvas></div>
+                <div class="mt-8 p-4 bg-gray-50 rounded-lg border border-gray-100">
+                    <h3 class="text-xl font-semibold mb-2 text-green-700">상위 5개 업종 매출</h3>
+                    <ul class="list-style-dot space-y-1 text-gray-700">
+                        <li><strong>1위: 한식</strong> (약 1,206억원)</li>
+                        <li><strong>2위: 기타요식</strong> (약 672억원)</li>
+                        <li><strong>3위: 편의점</strong> (약 364억원)</li>
+                        <li><strong>4위: 수퍼마켓 일반형</strong> (약 235억원)</li>
+                        <li><strong>5위: 주유소</strong> (약 202억원)</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold mt-4 mb-2 text-green-700">그 외 주요 업종</h3>
+                    <ul class="list-style-dot space-y-1 text-gray-700">
+                        <li>일식: 약 192억원</li>
+                        <li>의복/의류: 약 140억원</li>
+                        <li>커피전문점: 약 132억원</li>
+                    </ul>
+					<span style="font-size: 0.7em;"> *아래의 업종을 포함하고 있음<br> 
+					한식, 일식, 양식, 중식, 제과점, 커피전문점, 패스트푸드, 기타요식, 노래방, 유흥업소, 대형마트, 할인점/슈퍼마켓/양판점, 슈퍼마켓 일반형, 생활잡화/수입상품점, 편의점,
+					수제용품점, 기타유통, 주류판매, 기타식품, 의복/의류, 패션잡화, 영화/공연, 게임방/오락실, 문화용품, 화원, 완구/아동용자전거, 악기/음반 모텔/여관/기타숙박, 화장품, 
+					싸우나/목욕탕, 사무기기/문구용품, 주차장, 주유소, 전자상거래(다품목취급), 상품권/복권 </span>
+                </div>
+            </div>
+        </section>
+
+        <section class="flow-pattern-section my-10">
+            <h2 class="section-title">🔄 방문객 유입·유출 패턴</h2>
+            <div class="card">
+               <!--<p class="text-lg mb-6">박람회 방문객의 주요 유입 및 유출지는 동작구 신대방2동, 관악구 보라매동 등 인근 지역에 집중되어 있습니다. 유입지, 유출지 모두 주중/주말에 따라 순위가 조금씩 다르게 나타고 있습니다.</p>-->
+                <h2 class="text-xl font-semibold mb-4 text-center">< 주중 ></h2>
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-center">유입지 Top 5</h3>
+                        <ul class="list-style-dot space-y-1 text-gray-700">
+                            <li>1위: 동작구 신대방2동 (3,765명)</li>
+                            <li>2위: 관악구 보라매동 (1,793명)</li>
+                            <li>3위: 관악구 신림동 (1,626명)</li>
+                            <li>4위: 동작구 신대방1동 (1,466명)</li>
+                            <li>5위: 영등포구 신길6동 (1,187명)</li>
+                            <!--<li>이하 대방동, 신림동, 은천동, 조원동, 서원동 순</li>-->
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-center">유출지 Top 5</h3>
+                        <ul class="list-style-dot space-y-1 text-gray-700">
+                            <li>1위: 동작구 신대방2동 (2,946명)</li>
+                            <li>2위: 관악구 보라매동 (2,157명)</li>
+                            <li>3위: 동작구 신대방1동 (1,524명)</li>
+                            <li>4위: 관악구 신림동 (1,290명)</li>
+                            <li>5위: 영등포구 신길6동 (1,290명)</li>
+                            <!--<li>이하 서원동, 조원동, 대방동, 은천동, 미성동 순</li>-->
+                        </ul>
+                    </div>
+                </div><br>
+				<h2 class="text-xl font-semibold mb-4 text-center">< 주말 ></h2>
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-center">유입지 Top 5</h3>
+                        <ul class="list-style-dot space-y-1 text-gray-700">
+                            <li>1위: 동작구 신대방2동 (2,301명)</li>
+                            <li>2위: 관악구 보라매동 (1,330명)</li>
+                            <li>3위: 동작구 신대방1동 (1,158명)</li>
+                            <li>4위: 영등포구 신길6동 (1,121명)</li>
+                            <li>5위: 관악구 신림동 (1,038명)</li>
+                            <!--<li>이하 대방동, 신림동, 은천동, 조원동, 서원동 순</li>-->
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-center">유출지 Top 5</h3>
+                        <ul class="list-style-dot space-y-1 text-gray-700">
+                            <li>1위: 동작구 신대방2동 (2,063명)</li>
+                            <li>2위: 관악구 보라매동 (1,885명)</li>
+                            <li>3위: 영등포구 신길6동 (1,352명)</li>
+                            <li>4위: 동작구 신대방1동 (1,223명)</li>
+                            <li>5위: 관악구 신림동 (1,196명)</li>
+                            <!--<li>이하 서원동, 조원동, 대방동, 은천동, 미성동 순</li>-->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!--<footer class="footer">
+        <p>&copy; 2025 서울국제정원박람회 데이터 보고서. 모든 권리 보유.</p>
+    </footer>-->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chartColors = {
+                primary: 'rgba(46, 125, 50, 0.7)', /* Deep Green */
+                primaryBorder: 'rgba(46, 125, 50, 1)',
+                secondary: 'rgba(76, 175, 80, 0.7)', /* Slightly lighter green */
+                secondaryBorder: 'rgba(76, 175, 80, 1)',
+                tertiary: 'rgba(139, 195, 74, 0.7)', /* Lighter green */
+                tertiaryBorder: 'rgba(139, 195, 74, 1)',
+                quaternary: 'rgba(205, 220, 57, 0.7)', /* Lime green */
+                quaternaryBorder: 'rgba(205, 220, 57, 1)',
+                grey: 'rgba(158, 158, 158, 0.7)',
+                greyBorder: 'rgba(158, 158, 158, 1)',
+                quinary: 'rgba(255, 159, 64, 0.6)',
+                quinaryBorder: 'rgba(255, 159, 64, 1)',
+                octonary: 'rgba(255, 99, 132, 0.6)',
+                octonaryBorder: 'rgba(255, 99, 132, 1)',
+                nonary: 'rgba(201, 203, 207, 0.6)',
+                nonaryBorder: 'rgba(201, 203, 207, 1)',
+                colorPalette: [
+                    '#4CAF50', // green
+                    '#8BC34A', // light green
+                    '#CDDC39', // lime
+                    '#FFEB3B', // yellow
+                    '#FFC107', // amber
+                    '#FF9800', // orange
+                    '#FF5722', // deep orange
+                    '#F44336', // red
+                    '#E91E63', // pink
+                    '#9C27B0', // purple
+                    '#673AB7', // deep purple
+                    '#3F51B5', // indigo
+                    '#2196F3', // blue
+                    '#03A9F4', // light blue
+                    '#00BCD4', // cyan
+                    '#009688', // teal
+                ]
+            };
+			
+			const COUNTRY_COLORS = {
+			  "미국": "#4CAF50", "USA": "#4CAF50",
+			  "중국": "#c0392b",
+			  "일본": "#FF9800",
+			  "대만": "#8BC34A",
+			  "홍콩": "#FFEB3B",
+			  "베트남": "#FFC107",
+			  "태국": "#16a085",
+			  "필리핀": "#FFB6C1",
+			  "싱가포르": "#95a5a6",
+			  "말레이시아": "#27ae60",
+			  "인도네시아": "#8e44ad",
+			  "인도": "#009688",
+			  "러시아": "#2980b9",
+			  "영국": "#3b5998",
+			  "프랑스": "#34495e",
+			  "독일": "#7f8c8d",
+			  "호주": "#2c3e50",
+			  "캐나다": "#e74c3c",
+			  "몽골": "#7D3C98",
+			  "기타": "#D3D3D3"
+			};
+
+            function colorFromLabel(label) {
+			  if (COUNTRY_COLORS[label]) return COUNTRY_COLORS[label];
+			  let hash = 0;
+			  for (let i = 0; i < label.length; i++) {
+				hash = ((hash << 5) - hash) + label.charCodeAt(i);
+				hash |= 0;
+			  }
+			  const hue = Math.abs(hash) % 360;
+			  return `hsl(${hue}, 60%, 55%)`;         // 배경색
+			}
+			function borderColorFromLabel(label) {
+			  if (COUNTRY_COLORS[label]) return COUNTRY_COLORS[label];
+			  let hash = 0;
+			  for (let i = 0; i < label.length; i++) {
+				hash = ((hash << 5) - hash) + label.charCodeAt(i);
+				hash |= 0;
+			  }
+			  const hue = Math.abs(hash) % 360;
+			  return `hsl(${hue}, 60%, 40%)`;         // 테두리는 좀 더 진하게
+			}
+
+			// 3) labels 배열을 받아 색상 배열 생성
+			function colorsForLabels(labels) {
+			  return labels.map(label => colorFromLabel(label));
+			}
+			function borderColorsForLabels(labels) {
+			  return labels.map(label => borderColorFromLabel(label));
+			}
+            // Helper function to create doughnut charts
+            function createDoughnutChart(ctxId, labels, data, title) {
+			  const ctx = document.getElementById(ctxId);
+			  if (!ctx) return;
+
+			  new Chart(ctx, {
+				type: 'doughnut',
+				data: {
+				  labels,
+				  datasets: [{
+					data,
+					backgroundColor: colorsForLabels(labels),     // ⬅️ 자동 색상
+					borderColor: borderColorsForLabels(labels),   // ⬅️ 자동 테두리색
+					borderWidth: 2
+				  }]
+				},
+				options: {
+				  responsive: true,
+				  maintainAspectRatio: false,
+				  plugins: {
+					legend: {
+					  position: 'bottom',
+					  labels: { boxWidth: 10, padding: 5, font: { size: 10 } }
+					},
+					title: { display: true, text: title, font: { size: 12, weight: 'bold' }, padding: 5 },
+					tooltip: {
+					  callbacks: {
+						label: function (context) {
+						  let label = context.label ? context.label + ': ' : '';
+						  if (context.raw != null) {
+							const total = context.dataset.data.reduce((a, b) => a + b, 0);
+							const pct = ((context.raw / total) * 100).toFixed(1);
+							label += `${context.raw.toLocaleString()}명 (${pct}%)`;
+						  }
+						  return label;
+						}
+					  }
+					},
+					datalabels: {
+					  color: '#000',
+					  formatter: (value, context) => {
+						const label = context.chart.data.labels[context.dataIndex];
+						const total = context.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+						const pct = ((value / total) * 100).toFixed(1);
+						return `${label} (${pct}%)`;
+					  },
+					  font: { weight: 'normal', size: 8 },
+					  textShadowColor: 'rgba(0,0,0,0.6)'
+					}
+				  }
+				},
+				plugins: [ChartDataLabels]
+			  });
+			}
+
+
+            // Daily Gender Visitors Chart
+            const dailyGenderVisitorsCtx = document.getElementById('dailyGenderVisitorsChart');
+            if (dailyGenderVisitorsCtx) {
+                new Chart(dailyGenderVisitorsCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['월', '화', '수', '목', '금', '토', '일'],
+                        datasets: [
+                            {
+                                label: '남성 방문객',
+                                data: [38182, 37817, 36325, 38150, 37553, 51619, 56971],
+                                backgroundColor: chartColors.primary,
+                                borderColor: chartColors.primaryBorder,
+                                borderWidth: 1
+                            },
+                            {
+                                label: '여성 방문객',
+                                data: [41546, 41379, 42571, 42821, 43123, 62984, 68011],
+                                backgroundColor: chartColors.secondary,
+                                borderColor: chartColors.secondaryBorder,
+                                borderWidth: 1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: '방문객 수'
+                                },
+                                ticks: {
+                                    callback: function(value) {
+                                        return value.toLocaleString();
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.y !== null) {
+                                            label += context.parsed.y.toLocaleString() + '명';
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Daily Age Visitors Chart
+            const dailyAgeVisitorsCtx = document.getElementById('dailyAgeVisitorsChart');
+            if (dailyAgeVisitorsCtx) {
+                new Chart(dailyAgeVisitorsCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['월', '화', '수', '목', '금', '토', '일'],
+                        datasets: [
+                            {
+                                label: '10세 미만',
+                                data: [1228 , 822, 1173, 1434, 1229, 1177, 2513, 2688],
+                                backgroundColor: chartColors.grey,
+                                borderColor: chartColors.greyBorder,
+                                borderWidth: 1
+                            },
+                            {
+                                label: '10대',
+                                data: [3290, 2989, 3271, 3476, 3669, 3339, 6371, 6632],
+                                backgroundColor: chartColors.quaternary,
+                                borderColor: chartColors.quaternaryBorder,
+                                borderWidth: 1
+                            },
+                            {
+                                label: '20대',
+                                data: [13617, 12559, 13153, 13978, 13753, 19196, 19630],
+                                backgroundColor: chartColors.primary,
+                                borderColor: chartColors.primaryBorder,
+                                borderWidth: 1
+                            },
+                            {
+                                label: '30대',
+                                data: [17867, 17821, 16652, 17129, 17842, 27351, 30788],
+                                backgroundColor: chartColors.tertiary,
+                                borderColor: chartColors.tertiaryBorder,
+                                borderWidth: 1
+                            },
+                            {
+                                label: '40대',
+                                data: [12695, 13187, 12887, 13637, 13295, 19859, 23169],
+                                backgroundColor: chartColors.secondary,
+                                borderColor: chartColors.secondaryBorder,
+                                borderWidth: 1
+                            },
+                            {
+                                label: '50대',
+                                data: [14614, 15197, 15298, 15576, 14890, 19091, 20370],
+                                backgroundColor: chartColors.quinary,
+                                borderColor: chartColors.quinaryBorder,
+                                borderWidth: 1
+                            },
+                            {
+                                label: '60대',
+                                data: [16417, 16620, 16460, 15742, 15998, 20221, 21705],
+                                backgroundColor: chartColors.octonary,
+                                borderColor: chartColors.octonaryBorder,
+                                borderWidth: 1
+                            },
+                            {
+                                label: '70대이상',
+                                data: [14598, 13825, 13878, 18146, 18281, 15699, 16481],
+                                backgroundColor: chartColors.nonary,
+                                borderColor: chartColors.nonaryBorder,
+                                borderWidth: 1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+								max: 30000,
+                                title: {
+                                    display: true,
+                                    text: '방문객 수'
+                                },
+                                ticks: {
+                                    callback: function(value) {
+                                        return value.toLocaleString();
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.y !== null) {
+                                            label += context.parsed.y.toLocaleString() + '명';
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Long-Term Foreigners Friday Chart
+            createDoughnutChart(
+                'weekdayLongtermForeignVisitorsChart',
+                ['중국', '일본', '베트남', '미국', '러시아', '기타'],
+                [353, 203, 51, 46, 42, 1124 - (353 + 203 + 51 + 46 + 42)], // 기타 계산
+                '장기(주중)'
+            );
+
+            // Long-Term Foreigners Saturday Chart
+            createDoughnutChart(
+                'weekendLongtermForeignVisitorsChart',
+                ['중국', '일본', '베트남', '인도', '필리핀', '기타'],
+                [739, 268, 206, 113, 89, 2409 - (739 + 268 + 206 + 113 + 89)], // 기타 계산
+                '장기(주말)'
+            );
+
+            // Short-Term Foreigners Friday Chart
+            createDoughnutChart(
+                'weekdayShorttermForeignVisitorsChart',
+                ['중국', '미국', '일본', '태국', '미얀마', '기타'],
+                [61, 47, 43, 35, 27, 612 - (61 + 47 + 43 + 35 + 27)], // 기타 계산
+                '단기(주중)'
+            );
+
+            // Short-Term Foreigners Saturday Chart
+            createDoughnutChart(
+                'weekendShorttermForeignVisitorsChart',
+                ['중국', '베트남', '태국', '미국', '카자흐스탄', '기타'],
+                [95, 72, 64, 52, 17, 722 - (95 + 72 + 64 + 52 + 17)], // 기타 계산
+                '단기(주말)'
+            );
+
+            // Nationality Donut Chart (전체 외국인 방문객 비율)
+            // 이 차트는 전체 외국인 방문객에 대한 총체적인 비율을 보여주므로, 작은 차트 배열과는 별개로 기존 크기를 유지하도록 했습니다.
+            // 필요하다면 이 차트도 small-chart-container를 적용하여 크기를 줄일 수 있습니다.
+            //createDoughnutChart(
+            //    'nationalityDonutChart',
+            //    ['중국', '베트남', '일본', '미국', '프랑스', '러시아', '네팔', '기타'],
+            //    [
+            //        (359 + 191 + 498 + 65), // 중국
+            //        (137 + 88 + 77),       // 베트남
+            //        (17 + 42 + 299 + 66),  // 일본
+            //        (73 + 46 + 51 + 30),   // 미국
+            //        (57 + 19),             // 프랑스
+            //        (45 + 44),             // 러시아
+            //        2,                     // 네팔
+            //        (1357 - (359 + 73 + 17 + 45 + 2)) + (1953 - (498 + 299 + 88 + 51 + 44)) + (940 - (46 + 137 + 42 + 191 + 57)) + (934 - (77 + 66 + 65 + 30 + 19)) // 기타 (각 기타 값 합산)
+            //    ],
+            //    '전체 외국인 방문객 비율'
+            //);
+
+
+            // Time Visitors Chart
+            const timeVisitorsCtx = document.getElementById('timeVisitorsChart');
+            if (timeVisitorsCtx) {
+                new Chart(timeVisitorsCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['0-8시', '9시', '10시', '11시', '12시', '13시', '14시','15시','16시', '17시','18시', '19시','20시', '21시 이후'],
+                        datasets: [
+                            {
+                                label: '주중 방문객 수',
+                                data: [2517, 3405, 4178, 4937, 5610, 5981, 6708,6897,6400,5494,4869,4481,4139,3187],
+                                borderColor: chartColors.primaryBorder,
+                                backgroundColor: chartColors.primary,
+                                fill: false,
+                                tension: 0.4,
+                            },
+                            {
+                                label: '주말 방문객 수',
+                                data: [2663, 3692, 5220, 7183, 8641, 10282, 12144, 13147, 12227, 10377, 8171, 6393, 5077,3543],
+                                borderColor: chartColors.secondaryBorder,
+                                backgroundColor: chartColors.secondary,
+                                fill: false,
+                                tension: 0.4,
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: '방문객 수'
+                                },
+                                ticks: {
+                                    callback: function(value) {
+                                        return value.toLocaleString();
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.y !== null) {
+                                            label += context.parsed.y.toLocaleString() + '명';
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+
+            // Industry Sales Chart
+            const industrySalesCtx = document.getElementById('industrySalesChart');
+            if (industrySalesCtx) {
+                new Chart(industrySalesCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['한식', '기타요식', '편의점', '슈퍼마켓 일반형', '주유소'],
+                        datasets: [{
+                            label: '매출액 (원)',
+                            data: [120647501597, 67298935791, 36484105792, 23532500318, 20241907022],
+                            backgroundColor: [
+                                chartColors.primary,
+                                chartColors.tertiary,
+                                chartColors.secondary,
+                                chartColors.quaternary,
+                                chartColors.grey
+                            ],
+                            borderColor: [
+                                chartColors.primaryBorder,
+                                chartColors.tertiaryBorder,
+                                chartColors.secondaryBorder,
+                                chartColors.quaternaryBorder,
+                                chartColors.greyBorder
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y', // 가로 막대 차트
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+								beginAtZero: true,
+								title: {
+									display: true,
+									text: '매출액 (원)'
+								},
+								ticks: {
+									callback: function(value) {
+										if (value >= 100000000) {
+											// 1억 이상이면 '억' 단위로 변환
+											return (value / 100000000).toLocaleString() + '억';
+										} else if (value >= 10000) {
+											// 1만 이상이면 '만' 단위로 변환
+											return (value / 10000).toLocaleString() + '만';
+										} else {
+											// 그 외는 원 단위 그대로
+											return value.toLocaleString() + '원';
+										}
+									}
+								}
+							}
+                        },
+                        plugins: {
+                            legend: {
+                                display: false,
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.x !== null) {
+                                            label += context.parsed.x.toLocaleString() + '원';
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
